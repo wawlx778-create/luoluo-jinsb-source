@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.5",
+   "version": "1.6",
    "author": "洛洛",
-   "description": "探针 v6：竖排网格拆 A网格配置/B模型网格/C手动排图标三开关逐个定位注销。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v7：C手动排改摆 SBIconView 子视图竖列，A网格配置已证崩去掉，让位边距默认88对侧12修右边挤出。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.5.json",
-   "sha256": "3330a09b5766d8ed4531bdcda82d934ff6a198a68efc0843fd3a9fe6791ea41d",
+   "file": "packages/com.luoluo.dockprobe-1.6.json",
+   "sha256": "cbb76bcc4e2c34ab8788f905a0362bd091b92a7903f995563cf9c90eff37fd89",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
