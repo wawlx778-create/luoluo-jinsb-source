@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.3",
+   "version": "1.4",
    "author": "洛洛",
-   "description": "探针 v4：普通 Dock 改到左边后修布局（图标竖排 1列xN行 + 主屏幕让位）。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v5：拆步定位注销原因。修布局拆成让位/竖排网格/图标居中三个开关逐个开，位置可左可右。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.3.json",
-   "sha256": "13383f840ac0654e644d7adcc54669000873d81aae86507fa0860949f6d0a33f",
+   "file": "packages/com.luoluo.dockprobe-1.4.json",
+   "sha256": "e01b5ea4c4bd09adb32def1ba98e9bf155666eb366ac552155241b937a0dc2e3",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
