@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.6",
+   "version": "1.7",
    "author": "洛洛",
-   "description": "探针 v7：C手动排改摆 SBIconView 子视图竖列，A网格配置已证崩去掉，让位边距默认88对侧12修右边挤出。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v8：C竖列成功但图标渲染巨大，探 SBIconView transform/bounds/子视图定位放大，加图标大小滑杆40-80默认60，transform非单位设单位矩阵。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.6.json",
-   "sha256": "cbb76bcc4e2c34ab8788f905a0362bd091b92a7903f995563cf9c90eff37fd89",
+   "file": "packages/com.luoluo.dockprobe-1.7.json",
+   "sha256": "d97770ed510c243e2d9bf712d40c2abc2cb2d245a64491a8ddea7040669ea2b3",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
