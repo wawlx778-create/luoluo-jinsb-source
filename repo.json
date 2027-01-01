@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.1",
+   "version": "1.2",
    "author": "洛洛",
-   "description": "探针 v2：验证强开悬浮 Dock 能不能出来。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v3：强开后主动触发悬浮 Dock 出现（改 dockEdge 到左 + present）。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.1.json",
-   "sha256": "f6ee29e0294645edaf6971460ca9125e617b8fd733a00d5aea260a17c92ca5bd",
+   "file": "packages/com.luoluo.dockprobe-1.2.json",
+   "sha256": "c3e8925b9890692d7bdbdcd34972848095cd29c856c9b28cb78c2d7724d75df8",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
