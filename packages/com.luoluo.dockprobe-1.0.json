@@ -1,0 +1,15 @@
+{
+ "id": "com.luoluo.dockprobe",
+ "name": "Dock探针",
+ "version": "1.0",
+ "author": "洛洛",
+ "description": "只读探针：查 Dock 视图和悬浮 Dock 控制器状态，不改任何东西。结果看 jinsb 日志页签，搜 [Dock探针]。",
+ "section": "Dock",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "只读，不改状态。注入后每 10 秒探一次，结果在 jinsb 日志页签里搜 [Dock探针]。"
+  }
+ ],
+ "script": "// Dock探针 - 只读探针：查 Dock 相关视图和悬浮 Dock 控制器状态，为竖排 Dock 探路。\n// 不改任何状态、不 hook、不 setDockEdge。结果全部 log() 输出，在 jinsb 日志页签搜 [Dock探针]。\n//\n// 安全说明：官方 README 说，消息抛出的异常只有脚本常驻 SpringBoard 时 try/catch 才接得住，\n// jinsb 代跑时异常会让 SpringBoard 注销。所以这里只调用源码里确认存在的只读方法：\n// - UIView 标准方法 frame/alpha/isHidden/subviews\n// - +[SBFloatingDockController isFloatingDockSupported]（Atria 源码确认有这个类方法）\n// - -[SBRootFolderView dockEdge] / -[SBFloatingDockController dockEdge]（DuoMirror 源码确认有这个 getter）\n// 类不存在时 cls() 返回 null，先判空再调用。try/catch 只作第二道保险。\nfunction probe() {\n  log(\"[Dock探针] ===== 开始 =====\");\n  log(\"[Dock探针] device model=\" + device.model + \" system=\" + device.system +\n      \" width=\" + device.width + \" height=\" + device.height +\n      \" scale=\" + device.scale + \" duo=\" + device.duo);\n\n  // 悬浮 Dock 控制器类在不在、系统认为支不支持悬浮 Dock\n  try {\n    const fdc = cls(\"SBFloatingDockController\");\n    log(\"[Dock探针] SBFloatingDockController 类: \" + (fdc ? \"存在\" : \"不存在(null)\"));\n    if (fdc) {\n      try {\n        log(\"[Dock探针] isFloatingDockSupported = \" + fdc.isFloatingDockSupported());\n      } catch (e) {\n        log(\"[Dock探针] isFloatingDockSupported 调用失败: \" + e);\n      }\n    }\n  } catch (e) {\n    log(\"[Dock探针] 探 SBFloatingDockController 失败: \" + e);\n  }\n\n  // 三种 Dock 视图各有几个、在哪、显不显示\n  const names = [\"SBFloatingDockView\", \"SBFloatingDockPlatterView\", \"SBDockView\", \"SBRootFolderView\"];\n  for (const name of names) {\n    try {\n      const found = views(name);\n      log(\"[Dock探针] views(\" + name + \") 数量 = \" + found.length);\n      for (let i = 0; i < found.length; i++) {\n        const v = found[i];\n        try {\n          log(\"[Dock探针]   \" + name + \"[\" + i + \"] frame=\" + JSON.stringify(v.frame()) +\n              \" alpha=\" + v.alpha() + \" hidden=\" + v.isHidden() +\n              \" subviews=\" + v.subviews().length);\n        } catch (e) {\n          log(\"[Dock探针]   \" + name + \"[\" + i + \"] 读 frame/alpha/hidden 失败: \" + e);\n        }\n        // SBRootFolderView 的 dockEdge 当前值（左=2 下=4 右=8），只读\n        if (name === \"SBRootFolderView\") {\n          try {\n            log(\"[Dock探针]   SBRootFolderView[\" + i + \"] dockEdge = \" + v.dockEdge());\n          } catch (e) {\n            log(\"[Dock探针]   SBRootFolderView[\" + i + \"] dockEdge 读取失败（可能没这个方法）: \" + e);\n          }\n        }\n      }\n    } catch (e) {\n      log(\"[Dock探针] views(\" + name + \") 失败: \" + e);\n    }\n  }\n\n  log(\"[Dock探针] ===== 结束 =====\");\n}\n\nlet on = true;\nprobe();\nonSwitch(state => {\n  on = state;\n  log(\"[Dock探针] 开关 \" + (on ? \"开\" : \"关\") + \"（只读探针，关时无需还原）\");\n  if (on) probe();\n});\n// 每 10 秒探一次：注入时可能在锁屏/主屏幕没建好，重复探方便回主屏幕后看最新状态；\n// 只读调用开销小，不 hook 任何方法。关掉开关后停止输出。\nevery(10, () => { if (on) probe(); });\n"
+}
