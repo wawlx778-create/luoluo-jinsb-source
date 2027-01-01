@@ -1,0 +1,40 @@
+{
+ "name": "Thinh Dao 汉化源（洛洛）",
+ "description": "Thinh Dao 的 jinsb 插件汉化版，面板与设置中文。\n原源：github.com/daokethinh-tech/jinsb-thinh\n支持原作者：ko-fi.com/thinhdaotw",
+ "packages": [
+  {
+   "id": "vn.thinh.huyhieumau",
+   "name": "0xBadge · 彩色角标",
+   "version": "1.1.1",
+   "author": "Thinh Dao, YV5B0, Jond_ie · 汉化 洛洛",
+   "description": "通知角标按每个 App 的颜色显示。\n\n- 数字不变，只换角标底色\n- 内置 300 多个 App 的颜色，其余从图标取色\n- 可为个别 App 手填 hex 色值\n- 文件夹按里面 App 的颜色\n\n冲突：dotto+ 和其他角标插件（开启前先关掉）\n原作：YV5B0 的 Badges Couleur FR、Jond_ie 的 dotto+（GPLv3）\n\n1.1 新版（2027/1/1）\n- 每个 App 都有颜色，不认识的 App 从图标取色\n\n汉化：洛洛（原作者 Thinh Dao）",
+   "section": "主屏幕",
+   "file": "packages/vn.thinh.huyhieumau-1.1.1-zh.json",
+   "sha256": "1a2177b88a34149a8fb2fc6860a88b8660fafd8f7f139eaad278cc02695de3dd",
+   "icon": "icons/vn.thinh.huyhieumau.png"
+  },
+  {
+   "id": "vn.thinh.0xclip",
+   "name": "0xClip · 剪贴板历史",
+   "version": "1.2",
+   "author": "Thinh Dao · 汉化 洛洛",
+   "description": "iOS 27 剪贴板历史。\n\n- 保存文字、链接、图片，可按类型筛选\n- 置顶、收藏、单条删除或全部删除\n- 长按查看全文、编辑，或以画中画浮在其他 App 上\n- 从键盘上滑打开，点按粘贴，点面板外关闭\n- 自动应答“允许粘贴”弹窗\n- 面板中文（汉化新增）/ 越南语 / 英语\n\n要求：jinsb 2.4.0+\n\n1.2 新版（2027/1/1）\n- 新增英语，默认跟随系统语言\n- 点面板外关闭\n- 画中画：长按一条，点 PiP 让内容浮在其他 App 上，可拖动，3 种大小\n\n汉化：洛洛（原作者 Thinh Dao）",
+   "section": "系统",
+   "file": "packages/vn.thinh.0xclip-1.2-zh.json",
+   "sha256": "65d5c507f4b298e66abba5478e848aad1d19143a5f0d9ec0cc1372718ec57c55",
+   "icon": "icons/vn.thinh.0xclip.png"
+  },
+  {
+   "id": "vn.thinh.ngayamduong",
+   "name": "0xLunar · 农历状态栏",
+   "version": "1.2.3",
+   "author": "Thinh Dao, YV5B0 · 汉化 洛洛",
+   "description": "状态栏显示农历，就在时钟下面。\n\n- 格式示例：周五，9/11 - 20/9（日/月 - 农历日/月）。有 5 种样式可换\n- 可调时钟字号、日期字号和位置\n- 字体跟随系统当前字体\n- 离线计算，含闰月\n\n冲突：2nd、2nd Clock Fix（开启前先关掉）\n原作：YV5B0 的 Heure et Date FR（GPLv3）\n\n1.2.2 新版（2027/1/1）\n- 修复在 App 内 DuoBar 丢失电量百分比、Wi-Fi 和信号\n\n汉化：洛洛（原作者 Thinh Dao）",
+   "section": "状态栏",
+   "file": "packages/vn.thinh.ngayamduong-1.2.3-zh.json",
+   "sha256": "29a0ff886c0931a81035a2b6893fccf3153f61c01fb54245a05f80b289838213",
+   "icon": "icons/vn.thinh.ngayamduong.png"
+  }
+ ],
+ "icon": "robot.png"
+}
