@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "2.1",
+   "version": "2.2",
    "author": "洛洛",
-   "description": "探针 v12：滑页跳宽修复+桌面图标大小滑杆。竖排已成功。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v13：Dock高度滑杆+桌面图标上限110防挤出跳动+让位分页错位修复（漏下一页）。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-2.1.json",
-   "sha256": "2d0199d88151e007eb1f77b6fcb9a288a504713e7c9fa296296a98cfa0f22391",
+   "file": "packages/com.luoluo.dockprobe-2.2.json",
+   "sha256": "8bde50fe3bd93bdb2799a6143de207ab408e44716531308d5b3788f4be5684a9",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
