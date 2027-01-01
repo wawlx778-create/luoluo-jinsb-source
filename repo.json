@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.4",
+   "version": "1.5",
    "author": "洛洛",
-   "description": "探针 v5：拆步定位注销原因。修布局拆成让位/竖排网格/图标居中三个开关逐个开，位置可左可右。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v6：竖排网格拆 A网格配置/B模型网格/C手动排图标三开关逐个定位注销。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.4.json",
-   "sha256": "e01b5ea4c4bd09adb32def1ba98e9bf155666eb366ac552155241b937a0dc2e3",
+   "file": "packages/com.luoluo.dockprobe-1.5.json",
+   "sha256": "3330a09b5766d8ed4531bdcda82d934ff6a198a68efc0843fd3a9fe6791ea41d",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
