@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "2.0",
+   "version": "2.1",
    "author": "洛洛",
-   "description": "探针 v11：滑页Dock变大压制（hook setFrame锁宽）+ 图标transform缩放（大小/80）。竖排已成功。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v12：滑页跳宽修复+桌面图标大小滑杆。竖排已成功。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-2.0.json",
-   "sha256": "38ccf38fbb95231a703a1231d6f32c1ac94bc076013e8b8a423dcb38d87e69a3",
+   "file": "packages/com.luoluo.dockprobe-2.1.json",
+   "sha256": "2d0199d88151e007eb1f77b6fcb9a288a504713e7c9fa296296a98cfa0f22391",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
