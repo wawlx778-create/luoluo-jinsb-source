@@ -1,0 +1,18 @@
+{
+ "name": "洛洛的插件源",
+ "description": "洛洛自己写的 jinsb 脚本插件。",
+ "packages": [
+  {
+   "id": "com.luoluo.dockprobe",
+   "name": "Dock探针",
+   "version": "1.0",
+   "author": "洛洛",
+   "description": "只读探针：查 Dock 视图和悬浮 Dock 控制器状态，不改任何东西。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "section": "Dock",
+   "file": "packages/com.luoluo.dockprobe-1.0.json",
+   "sha256": "989efb7a2694347e5ea2c854852b9da93db0a4beaa233cdd904a39515493f7e1",
+   "icon": "icons/com.luoluo.dockprobe.png"
+  }
+ ],
+ "icon": "icon.png"
+}
