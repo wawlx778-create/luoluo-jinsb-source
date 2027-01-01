@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.7",
+   "version": "1.8",
    "author": "洛洛",
-   "description": "探针 v8：C竖列成功但图标渲染巨大，探 SBIconView transform/bounds/子视图定位放大，加图标大小滑杆40-80默认60，transform非单位设单位矩阵。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v9：Dock竖条太宽、主屏幕图标偏小。加Dock宽度滑杆70-121默认84（触发开时三层视图同宽，存stock还原），让位边距默认76范围60-100、改宽度时边距联动=宽度-8，C图标按新宽度居中。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.7.json",
-   "sha256": "d97770ed510c243e2d9bf712d40c2abc2cb2d245a64491a8ddea7040669ea2b3",
+   "file": "packages/com.luoluo.dockprobe-1.8.json",
+   "sha256": "5f5c111791680c8f5b15c5e27bbf34727f1db82879849077e9d2f8dbe466eff0",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
