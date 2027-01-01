@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.8",
+   "version": "1.9",
    "author": "洛洛",
-   "description": "探针 v9：Dock竖条太宽、主屏幕图标偏小。加Dock宽度滑杆70-121默认84（触发开时三层视图同宽，存stock还原），让位边距默认76范围60-100、改宽度时边距联动=宽度-8，C图标按新宽度居中。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v10：修 C 被系统 relayout 覆盖。宽度内层=外层-12顺系统几何、不再setNeedsLayout、改宽后补摆C；巡检3秒轻量+全量探针30秒；hook列表layoutSubviews后重摆；深探图标layer/孙视图定位渲染巨大，C同时setBounds。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.8.json",
-   "sha256": "5f5c111791680c8f5b15c5e27bbf34727f1db82879849077e9d2f8dbe466eff0",
+   "file": "packages/com.luoluo.dockprobe-1.9.json",
+   "sha256": "a7e13c2c5808bd2bf3d1c7811d754b9e56e46e24ff17dd20269a561745c2f3d8",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
