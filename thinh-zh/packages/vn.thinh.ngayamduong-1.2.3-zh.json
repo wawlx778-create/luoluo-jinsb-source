@@ -1,0 +1,83 @@
+{
+ "id": "vn.thinh.ngayamduong",
+ "name": "0xLunar · 农历状态栏",
+ "version": "1.2.3",
+ "author": "Thinh Dao, YV5B0",
+ "description": "状态栏显示农历，就在时钟下面。\n\n- 格式示例：周五，9/11 - 20/9（日/月 - 农历日/月）。有 5 种样式可换\n- 可调时钟字号、日期字号和位置\n- 字体跟随系统当前字体\n- 离线计算，含闰月\n\n冲突：2nd、2nd Clock Fix（开启前先关掉）\n原作：YV5B0 的 Heure et Date FR（GPLv3）\n\n1.2.2 新版（2027/1/1）\n- 修复在 App 内 DuoBar 丢失电量百分比、Wi-Fi 和信号\n\n汉化：洛洛（原作者 Thinh Dao）",
+ "section": "状态栏",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "使用前先关掉 2nd 和 2nd Clock Fix，然后彻底关闭 jinsb，重新打开再注入。"
+  },
+  {
+   "key": "kieu",
+   "title": "日期样式",
+   "kind": "choice",
+   "default": "CN, 9/11 - 20/9",
+   "options": [
+    "CN, 9/11 - 20/9",
+    "CN, 09/11 - 20/09",
+    "CN, 9/11 (20/9 农历)",
+    "CN, 9/11/2025 - 20/9",
+    "CN, 9/11"
+   ]
+  },
+  {
+   "key": "thu",
+   "title": "星期写法",
+   "kind": "choice",
+   "default": "周五（简）",
+   "options": [
+    "周五（简）",
+    "星期五（全）",
+    "不显示"
+   ]
+  },
+  {
+   "key": "coGio",
+   "title": "时钟字号",
+   "kind": "slider",
+   "default": 19,
+   "min": 8,
+   "max": 36,
+   "step": 0.5
+  },
+  {
+   "key": "coNgay",
+   "title": "日期字号",
+   "kind": "slider",
+   "default": 10.5,
+   "min": 5,
+   "max": 24,
+   "step": 0.5
+  },
+  {
+   "key": "ngang",
+   "title": "左（−）/ 右（+）",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "doc",
+   "title": "上（−）/ 下（+）",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "闰月带“闰”字，例如 15/6闰。"
+  },
+  {
+   "kind": "note",
+   "title": "1.2.2 新版（2027/1/1）：修复在 App 内 DuoBar 丢失电量百分比、Wi-Fi 和信号。"
+  }
+ ],
+ "script": "// 0xLunar 1.2.3 - giờ ở trên, \"thứ, ngày dương - ngày âm\" ở dưới, trên thanh trạng thái.\n// Sửa từ Heure et Date FR 1.0.1 của YV5B0 (GPLv3), 01/01/2027: tiếng Việt, âm lịch Việt Nam, theo phông máy.\n// Âm lịch tính theo thuật toán của Hồ Ngọc Đức, múi giờ Việt Nam (UTC+7).\nlet bat = true;\nconst daBao = {};\nfunction bao(tin) { if (!daBao[tin]) { daBao[tin] = true; log(\"0xLunar:\", tin); } }\nconst trong = (v, min, max, macDinh) => Math.min(max, Math.max(min, Number(v) || macDinh));\n\n// ======== âm lịch ========\nconst { floor, sin, PI } = Math, MUI_GIO = 7, RAD = PI / 180;\nfunction soNgay(d, m, y) {                                     // ngày Julius\n  const a = floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;\n  return d + floor((153 * mm + 2) / 5) + 365 * yy + floor(yy / 4) - floor(yy / 100) + floor(yy / 400) - 32045;\n}\nfunction trangMoi(k) {                                         // ngày sóc thứ k kể từ 1/1/1900\n  const T = k / 1236.85, T2 = T * T, T3 = T2 * T;\n  const M = (359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3) * RAD;\n  const Mpr = (306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3) * RAD;\n  const F = (21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3) * RAD;\n  let jd = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;\n  jd += 0.00033 * sin((166.56 + 132.87 * T - 0.009173 * T2) * RAD);\n  const C = (0.1734 - 0.000393 * T) * sin(M) + 0.0021 * sin(2 * M) - 0.4068 * sin(Mpr) + 0.0161 * sin(2 * Mpr)\n    - 0.0004 * sin(3 * Mpr) + 0.0104 * sin(2 * F) - 0.0051 * sin(M + Mpr) - 0.0074 * sin(M - Mpr)\n    + 0.0004 * sin(2 * F + M) - 0.0004 * sin(2 * F - M) - 0.0006 * sin(2 * F + Mpr) + 0.0010 * sin(2 * F - Mpr)\n    + 0.0005 * sin(2 * Mpr + M);\n  const lech = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3\n    : -0.000278 + 0.000265 * T + 0.000262 * T2;\n  return floor(jd + C - lech + 0.5 + MUI_GIO / 24);\n}\nfunction cung(jdn) {                                           // mặt trời ở cung nào (0-11) lúc 0 giờ\n  const T = (jdn - 2451545.5 - MUI_GIO / 24) / 36525, T2 = T * T;\n  const M = (357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2) * RAD;\n  let L = 280.46645 + 36000.76983 * T + 0.0003032 * T2;\n  L += (1.914600 - 0.004817 * T - 0.000014 * T2) * sin(M) + (0.019993 - 0.000101 * T) * sin(2 * M) + 0.000290 * sin(3 * M);\n  L *= RAD;\n  L -= PI * 2 * floor(L / (PI * 2));\n  return floor(L / PI * 6);\n}\nfunction thang11(y) {\n  const k = floor((soNgay(31, 12, y) - 2415021) / 29.530588853), nm = trangMoi(k);\n  return cung(nm) >= 9 ? trangMoi(k - 1) : nm;\n}\nfunction thangNhuan(a11) {\n  const k = floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);\n  let i = 1, truoc, nay = cung(trangMoi(k + i));\n  do { truoc = nay; i++; nay = cung(trangMoi(k + i)); } while (nay !== truoc && i < 14);\n  return i - 1;\n}\nfunction amLich(d, m, y) {\n  const ngay = soNgay(d, m, y), k0 = floor((ngay - 2415021.076998695) / 29.530588853);\n  let k = k0 + 1, dau = trangMoi(k);\n  while (dau > ngay) dau = trangMoi(--k);                     // trăng mới sát nửa đêm có thể lệch thêm một bước\n  let a11 = thang11(y), b11 = a11;\n  if (a11 >= dau) a11 = thang11(y - 1); else b11 = thang11(y + 1);\n  const cach = floor((dau - a11) / 29);\n  let thang = cach + 11, nhuan = false;\n  if (b11 - a11 > 365) {\n    const n = thangNhuan(a11);\n    if (cach >= n) { thang = cach + 10; nhuan = cach === n; }\n  }\n  if (thang > 12) thang -= 12;\n  return { ngay: ngay - dau + 1, thang, nhuan };\n}\n\n// ======== nội dung ========\nconst NHAN = \"STUIStatusBarStringView\";\nconst hai = n => String(n).padStart(2, \"0\");\nlet tuGhi = false, phut = -1, nhoNgay = \"\", nhoAm = null;\nconst phutNay = () => floor(Date.now() / 60000);\nconst laGio = t => typeof t === \"string\" && /^\\d{1,2}[:.]\\d{2}(\\s?(AM|PM|SA|CH))?$/i.test(t.trim());\nconst laHaiDong = t => typeof t === \"string\" && /^\\d{1,2}:\\d{2}[\\n\\u2028]/.test(t);\n// Xuống dòng bằng U+2028 thay vì \"\\n\": 2nd và 2nd Clock Fix nhận ra chữ của mình qua \"\\n\" rồi ép cỡ chữ của chúng\nconst XUONG = \"\\u2028\";\n\nfunction dongNgay(d) {\n  const j = d.getDate(), m = d.getMonth() + 1, y = d.getFullYear(), w = d.getDay(), khoa = j + \"/\" + m + \"/\" + y;\n  if (khoa !== nhoNgay) { nhoAm = amLich(j, m, y); nhoNgay = khoa; }\n  const a = nhoAm, n = a.nhuan ? \"闰\" : \"\", kieu = pref(\"kieu\");\n  const ngay = kieu === \"CN, 09/11 - 20/09\" ? hai(j) + \"/\" + hai(m) + \" - \" + hai(a.ngay) + \"/\" + hai(a.thang) + n\n    : kieu === \"CN, 9/11 (20/9 农历)\" ? j + \"/\" + m + \" (\" + a.ngay + \"/\" + a.thang + n + \" 农历)\"\n    : kieu === \"CN, 9/11/2025 - 20/9\" ? khoa + \" - \" + a.ngay + \"/\" + a.thang + n\n    : kieu === \"CN, 9/11\" ? j + \"/\" + m\n    : j + \"/\" + m + \" - \" + a.ngay + \"/\" + a.thang + n;\n  const kieuThu = pref(\"thu\");\n  if (kieuThu === \"不显示\" || kieuThu === \"Không hiện\") return ngay;\n  const thuNgan = [\"周日\", \"周一\", \"周二\", \"周三\", \"周四\", \"周五\", \"周六\"], thuDai = [\"星期日\", \"星期一\", \"星期二\", \"星期三\", \"星期四\", \"星期五\", \"星期六\"];\n  return ((kieuThu === \"星期五（全）\" || kieuThu === \"Thứ 6\") ? thuDai[w] : thuNgan[w]) + \"，\" + ngay;\n}\nfunction noiDung() {\n  const d = new Date();\n  return [hai(d.getHours()) + \":\" + hai(d.getMinutes()), dongNgay(d)];\n}\n// Phông máy đang dùng. Hỏi qua một nhãn tạm: nếu tweak Fonts đang đổi phông thì nhãn trả về đúng phông đã đổi.\nlet nhanTam = null;\nfunction phong(co, dam) {\n  const goc = cls(\"UIFont\").call(\"systemFontOfSize:weight:\", co, dam);\n  try {\n    if (!nhanTam) nhanTam = cls(\"UILabel\").alloc().init();\n    nhanTam.setFont_(goc);\n    return nhanTam.font() || goc;\n  } catch (e) { bao(\"phông: \" + e); return goc; }\n}\n\n// ======== ghi lên thanh trạng thái ========\n// Những gì tweak tự ghi đều đi qua đây, để hook bên dưới không chặn nhầm\nfunction tuMinh(viec) {\n  const truoc = tuGhi;\n  tuGhi = true;\n  try { return viec(); } finally { tuGhi = truoc; }\n}\nconst coGio = () => trong(pref(\"coGio\"), 8, 36, 19), coNgay = () => trong(pref(\"coNgay\"), 5, 24, 10.5);\nconst lech = () => [Number(pref(\"ngang\")) || 0, Number(pref(\"doc\")) || 0];\nconst theoDoi = cls(\"NSHashTable\").weakObjectsHashTable();     // các đồng hồ đã ghi; không giữ chúng sống\n\n// ======== dời chỗ ========\n// Mỗi lần cập nhật, iOS đặt lại khung và transform của đồng hồ, nên không dời chính nó được. Khi có độ dời, chữ của đồng hồ\n// trong suốt (vẫn giữ chỗ cho chuông, sóng...) và một nhãn con, iOS không biết tới, vẽ cùng nội dung ở chỗ đã dời.\nconst LOP = 730410;\nconst lopCua = nhan => nhan.viewWithTag_(LOP);\nconst trongSuot = () => cls(\"UIColor\").clearColor();\nlet docTho = false;                                           // tweak tự hỏi màu thật của đồng hồ, kể cả trong suốt\nlet thaMau = false;                                           // đang trả màu về cho đồng hồ: hook setTextColor: cho qua\nfunction xepLop(nhan, lop) {\n  const [x, y] = lech(), b = nhan.bounds(), k = lop.sizeThatFits_([400, 200]), w = Math.ceil(k[0]), h = Math.ceil(k[1]);\n  const moi = [(b[2] - w) / 2 + x, (b[3] - h) / 2 + y, w, h], cu = lop.frame();\n  if (moi.some((v, i) => Math.abs(v - cu[i]) > 0.1)) lop.setFrame_(moi);\n}\n// Bỏ nhãn con, trả màu của nó về cho đồng hồ\nfunction boLop(nhan) {\n  const lop = lopCua(nhan);\n  if (!lop) return;\n  const mau = lop.textColor();\n  lop.removeFromSuperview();\n  thaMau = true;\n  try { nhan.setTextColor_(mau || cls(\"UIColor\").whiteColor()); } finally { thaMau = false; }\n}\nfunction taoChu(gio, ngay, mau) {\n  const chu = cls(\"NSMutableAttributedString\").alloc().initWithString_(gio + XUONG + ngay);\n  const to = (kieuChu, dau, dai) => chu.call(\"addAttribute:value:range:\", \"NSFont\", kieuChu, [dau, dai]);\n  to(phong(coGio(), 0.3), 0, gio.length);\n  to(phong(coNgay(), 0), gio.length + 1, ngay.length);\n  if (mau) chu.call(\"addAttribute:value:range:\", \"NSColor\", mau, [0, gio.length + 1 + ngay.length]);\n  return chu;\n}\nfunction veLop(nhan, gio, ngay) {\n  let lop = lopCua(nhan);\n  const mau = (lop || nhan).textColor() || cls(\"UIColor\").whiteColor();                     // đọc trước khi chữ của đồng hồ thành trong suốt\n  if (!lop) {\n    lop = cls(\"UILabel\").alloc().init();\n    lop.setTag_(LOP);\n    lop.setNumberOfLines_(2);\n    lop.setTextAlignment_(1);\n    lop.setUserInteractionEnabled_(false);\n    nhan.setClipsToBounds_(false);\n    nhan.addSubview_(lop);\n  }\n  lop.setAttributedText_(taoChu(gio, ngay, null));\n  lop.setTextColor_(mau);\n  xepLop(nhan, lop);\n}\nfunction datNgay(nhan) {\n  const [gio, ngay] = noiDung(), [x, y] = lech();\n  let doi = x !== 0 || y !== 0;\n  if (doi) try { veLop(nhan, gio, ngay); } catch (e) { doi = false; bao(\"dời: \" + e); }       // không vẽ được lớp thì giữ chữ gốc, đồng hồ không bao giờ mất\n  tuMinh(() => {\n    nhan.setNumberOfLines_(2);\n    nhan.setTextAlignment_(1);\n    nhan.setAdjustsFontSizeToFitWidth_(false);                // không để iOS tự thu nhỏ lại\n    nhan.setAttributedText_(taoChu(gio, ngay, doi ? trongSuot() : null));\n  });\n  theoDoi.addObject_(nhan);\n  if (!doi) boLop(nhan);\n}\nfunction traLai(nhan) {\n  tuMinh(() => {\n    nhan.setNumberOfLines_(1);\n    nhan.setFont_(phong(17, 0.3));\n    nhan.setText_(noiDung()[0]);\n  });\n  boLop(nhan);\n}\nfunction tatCa() {\n  phut = phutNay();\n  for (const nhan of views(NHAN)) {\n    const t = nhan.text();\n    if (bat) { if (laGio(t) || laHaiDong(t)) datNgay(nhan); }\n    else if (laHaiDong(t)) traLai(nhan);\n  }\n}\nhook(NHAN, \"setText:\", (nhan, orig, t) => {\n  if (!tuGhi && bat && (laGio(t) || laHaiDong(t))) { datNgay(nhan); return; }\n  if (!tuGhi && nhan.numberOfLines() === 2 && !laHaiDong(t)) { tuMinh(() => nhan.setNumberOfLines_(1)); boLop(nhan); }       // iOS dùng lại nhãn cho việc khác\n  orig();\n});\nhook(NHAN, \"setAttributedText:\", (nhan, orig, t) => {\n  if (!tuGhi && bat && t) { const s = t.string(); if (laGio(s) || laHaiDong(s)) { datNgay(nhan); return; } boLop(nhan); }\n  orig();\n});\n// Khi đổi app, iOS đặt lại phông to: giữ màu của iOS, rồi đặt lại cỡ chữ\nhook(NHAN, \"applyStyleAttributes:\", (nhan, orig) => {\n  if (!bat || !laHaiDong(nhan.text())) { orig(); return; }\n  tuMinh(orig);\n  const lop = lopCua(nhan);\n  if (lop) { docTho = true; let c; try { c = nhan.textColor(); } finally { docTho = false; } if (c && !c.isEqual_(trongSuot())) lop.setTextColor_(c); }       // màu mới của iOS (nền sáng, nền tối)\n  datNgay(nhan);\n});\n// Màu iOS đặt cho đồng hồ thuộc về nhãn con, đồng hồ thật vẫn trong suốt\nhook(NHAN, \"setTextColor:\", (nhan, orig, mau) => {\n  const lop = bat && !thaMau && mau ? lopCua(nhan) : null;\n  if (lop) lop.setTextColor_(mau); else orig();\n});\nhook(NHAN, \"setFont:\", (nhan, orig) => {\n  if (!tuGhi && bat && laHaiDong(nhan.text())) return;\n  orig();\n});\n\n// Ai hỏi màu đồng hồ thì nhận màu đang thấy, không phải màu trong suốt: DuoBar tô pin, Wi-Fi, sóng theo màu này\nhook(NHAN, \"textColor\", (nhan, orig) => {\n  const [x, y] = lech(), lop = bat && !docTho && (x || y) ? lopCua(nhan) : null;\n  return (lop && lop.textColor()) || orig();\n});\n// iOS đổi cỡ khung đồng hồ: canh lại nhãn con\nhook(NHAN, \"layoutSubviews\", (nhan, orig) => {\n  orig();\n  const lop = bat ? lopCua(nhan) : null;\n  if (lop) xepLop(nhan, lop);\n});\n\n// Sau khi đổi cài đặt: bảo iOS tính lại chỗ, rồi ghi vào log cỡ chữ và khung thật\nfunction kiemTra() {\n  for (const nhan of theoDoi.allObjects()) {\n    if (!nhan.window() || !laHaiDong(nhan.text())) continue;\n    const chu = nhan.attributedText(), co = i => chu.call(\"attribute:atIndex:effectiveRange:\", \"NSFont\", i, 0).pointSize();\n    const khung = nhan.bounds(), can = nhan.sizeThatFits_([400, 200]), lop = lopCua(nhan);\n    log(\"0xLunar: muốn\", coGio() + \"/\" + coNgay(), \"- thật\", co(0) + \"/\" + co(6), \"- khung\", khung.slice(2).map(Math.round).join(\"x\"), \"cần\", can.map(Math.round).join(\"x\"), \"- dời\", lech().join(\",\"), lop ? \"lớp \" + lop.frame().map(Math.round).join(\" \") + \" màu \" + String(lop.textColor()) : \"không có lớp\");\n    return;\n  }\n  log(\"0xLunar: không thấy đồng hồ nào đang hiện\");\n}\nfunction xepLai() {\n  for (const nhan of theoDoi.allObjects()) {\n    nhan.invalidateIntrinsicContentSize();\n    const cha = nhan.superview();\n    if (cha) cha.setNeedsLayout();\n  }\n}\nfunction lamMoi() {\n  for (const k of Object.keys(daBao)) delete daBao[k];\n  try { tatCa(); } catch (e) { bao(\"lỗi: \" + e); }\n}\nlet hen = 0;\nonPrefs(() => {\n  lamMoi();\n  try { xepLai(); } catch (e) { bao(\"xếp lại: \" + e); }\n  const lan = ++hen;                                          // kéo thanh trượt báo liên tục: chỉ ghi log một lần khi đã dừng\n  after(0.7, () => { if (lan === hen) try { kiemTra(); } catch (e) { bao(\"kiểm tra: \" + e); } });\n});\nonSwitch(on => { bat = on; lamMoi(); });\nevery(5, () => { if (bat && phut !== phutNay()) try { tatCa(); } catch (e) { bao(\"lỗi: \" + e); } });\nlamMoi();\nlog(\"0xLunar 1.2.3:\", noiDung().join(\" | \"));\nafter(2, () => { try { kiemTra(); } catch (e) { bao(\"kiểm tra: \" + e); } });\n"
+}
