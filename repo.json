@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.0",
+   "version": "1.1",
    "author": "洛洛",
-   "description": "只读探针：查 Dock 视图和悬浮 Dock 控制器状态，不改任何东西。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v2：验证强开悬浮 Dock 能不能出来。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.0.json",
-   "sha256": "989efb7a2694347e5ea2c854852b9da93db0a4beaa233cdd904a39515493f7e1",
+   "file": "packages/com.luoluo.dockprobe-1.1.json",
+   "sha256": "f6ee29e0294645edaf6971460ca9125e617b8fd733a00d5aea260a17c92ca5bd",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
