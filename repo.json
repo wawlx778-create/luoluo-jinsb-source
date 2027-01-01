@@ -5,12 +5,12 @@
   {
    "id": "com.luoluo.dockprobe",
    "name": "Dock探针",
-   "version": "1.9",
+   "version": "2.0",
    "author": "洛洛",
-   "description": "探针 v10：修 C 被系统 relayout 覆盖。宽度内层=外层-12顺系统几何、不再setNeedsLayout、改宽后补摆C；巡检3秒轻量+全量探针30秒；hook列表layoutSubviews后重摆；深探图标layer/孙视图定位渲染巨大，C同时setBounds。结果看 jinsb 日志页签，搜 [Dock探针]。",
+   "description": "探针 v11：滑页Dock变大压制（hook setFrame锁宽）+ 图标transform缩放（大小/80）。竖排已成功。结果看 jinsb 日志页签，搜 [Dock探针]。",
    "section": "Dock",
-   "file": "packages/com.luoluo.dockprobe-1.9.json",
-   "sha256": "a7e13c2c5808bd2bf3d1c7811d754b9e56e46e24ff17dd20269a561745c2f3d8",
+   "file": "packages/com.luoluo.dockprobe-2.0.json",
+   "sha256": "38ccf38fbb95231a703a1231d6f32c1ac94bc076013e8b8a423dcb38d87e69a3",
    "icon": "icons/com.luoluo.dockprobe.png"
   }
  ],
